@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, Bell, CalendarDays, Fish, Map, Mountain, Navigation, ShieldCheck, Tent, Waves } from "lucide-react";
+import { ArrowRight, Bell, CalendarDays, Fish, ListOrdered, Map, Mountain, ShieldCheck, Sparkles, Tent, Waves } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { OUTSIDEY_APP_STORE_URL, OUTSIDEY_SITE_URL } from "@/lib/links";
 
@@ -46,13 +46,13 @@ function OutsideyPhone() {
   );
 }
 
-const FEATURES = [
+const FEATURES: { icon: typeof Fish; title: string; text: string; plus?: boolean }[] = [
   { icon: ShieldCheck, title: "Good to go, or not today", text: "Every trail, campground, fishing spot and boat ramp gets a rating each morning — Good to go, Go with care or Not today — with every reason and a link to its source." },
   { icon: Mountain, title: "Closures before you drive", text: "Park, forest and refuge closures, hunting seasons on public land, burn bans and road closures, read every morning from the agencies that post them." },
   { icon: Waves, title: "Rivers, lakes and tides", text: "Live river levels and flows, lake levels against normal pool, tides at coastal ramps, beach and algae advisories, and the days after heavy rain when swimming isn't advised." },
   { icon: Fish, title: "Trout stocking", text: "When and where the state last stocked, by stream and lake, with the regulations in plain words — catch and release, delayed harvest, special limits." },
   { icon: CalendarDays, title: "Plan the weekend", text: "Switch to Saturday or Sunday for that day's forecast, the hour storms are likely to start, closures and hunting days. Sunset shows when you'd run out of light." },
-  { icon: Navigation, title: "Explore nearby", text: "Everything within a walk, bike ride or drive of you — or any address or GPS point — by real route distance and time. Save the list as a trip." },
+  { icon: ListOrdered, title: "Trout near you", text: "With Outsidey Plus: the stocked waters near you, ranked for today or the weekend by recent stocking, flow and water temperature.", plus: true },
 ];
 
 export default function Outsidey() {
@@ -89,6 +89,10 @@ export default function Outsidey() {
               </Button>
             </div>
             <p className="text-sm text-muted-foreground">No account, no ads, no tracking. Your location stays on your phone.</p>
+            <a href="#plus" className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline w-fit">
+              <Sparkles className="w-4 h-4" />
+              New: Outsidey Plus ranks the stocked trout waters near you
+            </a>
           </div>
           <div className="mx-auto w-full lg:pt-6" style={{ maxWidth: "340px" }}>
             <OutsideyPhone />
@@ -106,13 +110,28 @@ export default function Outsidey() {
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {FEATURES.map(({ icon: Icon, title, text }) => (
+            {FEATURES.map(({ icon: Icon, title, text, plus }) => (
               <div key={title} className="p-8 border border-border/60 bg-background/60 rounded-lg flex flex-col gap-5">
-                <Icon className="w-9 h-9 text-primary" />
+                <div className="flex items-center justify-between">
+                  <Icon className="w-9 h-9 text-primary" />
+                  {plus ? <span className="text-xs font-bold tracking-wider px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300">PLUS</span> : null}
+                </div>
                 <h3 className="font-display font-semibold text-2xl">{title}</h3>
                 <p className="text-muted-foreground leading-relaxed text-lg">{text}</p>
               </div>
             ))}
+          </div>
+          <div id="plus" className="mt-12 p-8 border border-amber-400/30 bg-amber-400/5 rounded-lg flex flex-col md:flex-row md:items-center gap-6 scroll-mt-24">
+            <div className="flex-1">
+              <h3 className="font-display font-semibold text-2xl mb-2">Outsidey Plus</h3>
+              <p className="text-muted-foreground leading-relaxed text-lg">
+                An optional subscription for anglers. Trout near you shows which stocked trout waters near you are best to fish today or this weekend, ranked by recent stocking, flow and water temperature, with stocking dates where the state schedules them. Every rating and alert stays free.
+              </p>
+            </div>
+            <div className="shrink-0 md:text-right">
+              <div className="font-display text-3xl font-bold text-amber-300">7 days free</div>
+              <div className="text-muted-foreground mt-1">then $19.99 a year in the US</div>
+            </div>
           </div>
         </div>
       </section>
@@ -204,7 +223,7 @@ export default function Outsidey() {
           <Bell className="w-12 h-12 mx-auto text-primary mb-6" />
           <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-5">Know before you go.</h2>
           <p className="text-xl text-muted-foreground leading-relaxed mb-10">
-            Free on iPhone. Save the places you love and Outsidey tells you when something changes.
+            Free on iPhone, with Outsidey Plus for anglers who want more. Save the places you love and Outsidey tells you when something changes.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild size="lg" className="font-display font-semibold group h-13 px-8 text-base">
