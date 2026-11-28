@@ -3,7 +3,7 @@ export default function Privacy() {
     <div className="container mx-auto px-4 py-24 max-w-3xl">
       <div className="mb-12">
         <h1 className="font-display text-4xl font-bold mb-4">Privacy Policy</h1>
-        <p className="text-muted-foreground font-mono text-sm">Last Updated: October 14, 2026</p>
+        <p className="text-muted-foreground font-mono text-sm">Last Updated: November 28, 2026</p>
       </div>
 
       <div className="prose prose-invert prose-red max-w-none">
@@ -25,6 +25,9 @@ export default function Privacy() {
           </li>
           <li>
             <strong>Dispatch Jobs:</strong> If you use Geospector Dispatch, we store the jobs you create (title, location, address, notes and form), the answers submitted for them, and the photos and video frames uploaded to them, with the location and time each was taken. Job photos count toward your Geospector Pro storage allowance.
+          </li>
+          <li>
+            <strong>Detection Models:</strong> Geospector Pro lets you run an object-detection model on the photos you capture. You can add an example model we provide, which runs on Roboflow, or connect a model you host with a third-party service of your choice (for example Roboflow, Ultralytics, Hugging Face, or your own HTTPS endpoint). This feature is off until you add or connect a model, agree to the notice naming the service the photos will be sent to, and turn detection on. While detection is on, a reduced-size copy of each photo you capture is sent through our server to that service so that it can return what it detects. In Video mode the same applies to the still frames the app saves from each clip, which are sent after the clip has closed. The copy is sent as captured: people, vehicles and number plates in the photo are not blurred. The photo's coordinates and compass heading are sent to that service only if you turn on "Send location" for a model you host on your own endpoint; that setting is off by default. The service processes those photos under its own terms and privacy policy, which we do not control. We do not sell this data, use it for advertising, or use your photos to train models. If you enter a key for a service, we store it in encrypted form, use it only to call your model, and never return it to the app. We store the detection results (labels, confidence, box positions, capture time and the photo's location) with your account so they can be shown in the app and in the Atlas portal. For photos where something was detected, we keep the reduced-size copy for up to 30 days so it can be shown in the Atlas portal. You can stop at any time in Settings &gt; Detection models: "Stop sending photos" stops sending to that model and withdraws your consent on that device, and "Delete model" also erases any stored key. Deleting a session deletes its detection results, and deleting your account deletes your models, their keys and all detection results.
           </li>
           <li>
             <strong>Purchase Information:</strong> If you subscribe to Geospector Pro, the purchase is processed by Apple; we never receive your payment card details. We use RevenueCat, a subscription-management service, to confirm your subscription status. RevenueCat receives your account's user ID along with the purchase record Apple provides (such as the product, purchase date, and renewal status), and we store that status so your storage allowance matches your subscription.
@@ -62,7 +65,7 @@ export default function Privacy() {
 
         <h2>4. Third-Party Services</h2>
         <p>
-          The Service may integrate with third-party mapping or cloud services. These services have their own privacy policies, and we encourage you to review them. We are not responsible for the privacy practices of third-party services.
+          The Service may integrate with third-party mapping or cloud services, and, if you turn detection on, with the detection service that runs the model you added or connected. These services have their own privacy policies, and we encourage you to review them. We are not responsible for the privacy practices of third-party services.
         </p>
 
         <h2>5. Children's Privacy</h2>
