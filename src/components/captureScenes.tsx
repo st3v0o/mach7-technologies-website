@@ -1,8 +1,9 @@
 import type { ComponentProps, ReactElement } from "react";
 import { FieldCaptureMockup } from "@/components/FieldCaptureMockup";
-import { SettingsMockup } from "@/components/SettingsMockup";
+import { DetectionModelsMockup } from "@/components/DetectionModelsMockup";
+import { SessionsMockup } from "@/components/SessionsMockup";
 
-export type SceneAccent = "red" | "green" | "blue" | "amber";
+export type SceneAccent = "red" | "green" | "blue" | "amber" | "violet";
 
 export interface Scene {
   label: string;
@@ -17,66 +18,61 @@ const capture = (label: string, sublabel: string, accent: SceneAccent, props: Ca
   label, sublabel, accent, el: <FieldCaptureMockup {...props} />,
 });
 
+/** A model of your own finding graffiti, used in the hero and the Detection section. */
+export const GRAFFITI_DETECTION: Capture = {
+  photoFile: "field-sign.jpg", alt: "A detection model finding graffiti on a sign box",
+  photoPosition: "center top", jobName: "Zone 3 Assets", mode: "photo", gps: "GPS ±10 ft",
+  hint: "A photo every 25 ft as you move",
+  detection: { chip: "1 hit", boxes: [{ x: 0.32, y: 0.2, w: 0.45, h: 0.37, label: "graffiti", confidence: 0.94 }] },
+};
+
 export const SCENES: Scene[] = [
   capture("Road Survey", "Video · by distance · 35 mph", "red", {
     photoFile: "field-road.jpg", alt: "Highway surface condition survey",
-    lat: 38.72731, lon: -109.59252, altitudeFt: 4180, speedMph: 35,
-    jobName: "Highway Surface Condition", mode: "video", count: 1204, session: "S-0922-141033",
-    rate: "~2.4 fps", recording: true, estimatedMB: 412, segmentProgress: 0.62,
+    mode: "video", gps: "GPS ±16 ft", hint: "One frame every 50 ft",
+    recording: { time: "08:22", count: 1204, distance: "4.9 mi", speed: "35 mph" },
   }),
-  capture("Sidewalk Crack", "Manual · GPX route", "amber", {
+  capture("Live Detection", "Your own model · graffiti", "violet", GRAFFITI_DETECTION),
+  capture("Sidewalk Crack", "Manual · recorded track", "amber", {
     photoFile: "field-pavement.jpg", alt: "Cracked sidewalk ADA compliance survey",
-    lat: 41.87812, lon: -87.62980, altitudeFt: 594,
-    jobName: "ADA Sidewalk Survey", mode: "manual", count: 14, session: "S-0918-083017",
-    rate: "1 fps", gpxTracking: true,
+    jobName: "ADA Sidewalk Survey", mode: "manual", gps: "GPS ±8 ft",
+    hint: "14 photos this session", track: "12:40", uploading: 3,
   }),
+  { label: "Detection Models", sublabel: "Examples, or connect your own", accent: "violet", el: <DetectionModelsMockup /> },
   capture("Parking Lot Survey", "Auto Photo · marking audit", "blue", {
     photoFile: "field-aerial.jpg", alt: "Top-down parking lot pavement marking audit",
-    lat: 40.71280, lon: -74.00601, altitudeFt: 92,
-    jobName: "Parking Lot Marking Audit", mode: "photo", count: 41, session: "S-0915-091544",
-    rate: "1/2s", recording: true,
+    mode: "photo", gps: "GPS ±12 ft", hint: "A photo every 2 seconds",
+    recording: { time: "01:22", count: 41, distance: "310 ft", speed: "2 mph" },
   }),
   capture("Street Tree", "Manual · canopy inventory", "green", {
     photoFile: "field-tree.jpg", alt: "Street tree canopy inventory",
-    lat: 34.05223, lon: -118.24368, altitudeFt: 305,
-    jobName: "Street Tree Inventory", mode: "manual", count: 3, session: "S-0916-101200",
-    rate: "1 fps", gpxTracking: true, upload: "done",
+    jobName: "Street Tree Inventory", mode: "manual", gps: "GPS ±10 ft",
+    hint: "3 photos this session", track: true,
   }),
+  { label: "Sessions", sublabel: "Every capture, with its route", accent: "blue", el: <SessionsMockup /> },
   capture("Park Bench", "Manual · asset audit", "amber", {
     photoFile: "field-bench.jpg", alt: "Weathered park bench asset audit",
-    lat: 40.78306, lon: -73.97125, altitudeFt: 131,
-    jobName: "Parks Asset Audit", mode: "manual", count: 2, session: "S-0914-152244",
-    rate: "1 fps",
+    jobName: "Parks Asset Audit", mode: "manual", gps: "GPS ±14 ft",
+    hint: "Tap the shutter for each photo",
   }),
-  capture("Wildlife Obs.", "Manual · 4× zoom", "green", {
+  capture("Wildlife Obs.", "Manual · 2× zoom", "green", {
     photoFile: "field-birds.jpg", alt: "Kingfisher species sighting",
-    lat: 25.76168, lon: -80.19179, altitudeFt: 7,
-    jobName: "Riparian Habitat Survey", mode: "manual", count: 7, session: "S-0919-064910",
-    rate: "1 fps", zoom: 2, gpxTracking: true,
+    jobName: "Riparian Habitat Survey", mode: "manual", gps: "GPS ±18 ft",
+    hint: "7 photos this session", zoom: 2, track: "41:07",
   }),
   capture("Trail Condition", "Auto Photo · walking", "green", {
     photoFile: "field-trail.jpg", alt: "Paved multi-use trail surface audit",
-    lat: 47.60621, lon: -122.33207, altitudeFt: 187, speedMph: 3,
-    jobName: "Trail Surface Audit", mode: "photo", count: 118, session: "S-0920-073318",
-    rate: "~0.9 fps", recording: true,
+    mode: "photo", gps: "GPS ±9 ft", hint: "A photo every 25 ft as you move",
+    recording: { time: "09:48", count: 118, distance: "0.6 mi", speed: "3 mph" },
   }),
   capture("Stormwater Outfall", "Manual · drainage inspection", "blue", {
     photoFile: "field-drain.jpg", alt: "Stormwater outfall drainage inspection",
-    lat: 36.77826, lon: -119.41793, altitudeFt: 308,
-    jobName: "MS4 Outfall Inspection", mode: "manual", count: 5, session: "S-0917-093020",
-    rate: "1 fps", upload: { uploading: 3 },
-  }),
-  capture("Sign Vandalism", "Manual · condition report", "red", {
-    photoFile: "field-sign.jpg", alt: "Vandalized sign box condition report",
-    lat: 33.44838, lon: -112.07404, altitudeFt: 1086,
-    jobName: "Asset Condition — Zone 3", mode: "manual", count: 1, session: "S-0921-111502",
-    rate: "1 fps",
+    jobName: "MS4 Outfall Inspection", mode: "manual", gps: "GPS ±12 ft",
+    hint: "5 photos this session", uploading: 3,
   }),
   capture("Coastal Survey", "Auto Photo · shoreline", "blue", {
     photoFile: "field-coast.jpg", alt: "Shoreline erosion survey from above",
-    lat: 43.29510, lon: 5.38420, altitudeFt: 150, speedMph: 8,
-    jobName: "Shoreline Erosion Survey", mode: "photo", count: 88, session: "S-0923-084412",
-    rate: "~1.3 fps", recording: true,
+    mode: "photo", gps: "GPS ±11 ft", hint: "A photo every 50 ft as you move",
+    recording: { time: "06:15", count: 88, distance: "0.8 mi", speed: "8 mph" },
   }),
-  { label: "Settings", sublabel: "Capture mode · quality", accent: "red", el: <SettingsMockup /> },
 ];

@@ -21,11 +21,12 @@ export const PRODUCTS: Product[] = [
     path: "/",
     name: "GEOSPECTOR",
     mark: "GS",
-    tagline: "Professional iOS field capture — frame-by-frame GPS tagging, speed-adaptive recording, and expert manual mode with coverage accountability.",
+    tagline: "Professional iOS field capture — frame-by-frame GPS tagging, speed-adaptive recording, live object detection, and expert manual mode with coverage accountability.",
     title: "Geospector | Frame-Level GPS Field Capture",
     appStoreUrl: APP_STORE_URL,
     nav: [
       { href: "#features", label: "Capabilities" },
+      { href: "#detection", label: "Detection" },
       { href: "#workflow", label: "Workflow" },
       { href: "#specs", label: "Specs" },
       { href: "#screenshots", label: "Screenshots" },

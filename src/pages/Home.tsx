@@ -1,8 +1,11 @@
 import { useState, FormEvent, useCallback } from "react";
-import { ArrowRight, MapPin, Zap, Users, HardDrive, Database } from "lucide-react";
+import { ArrowRight, MapPin, Zap, Users, Database, Sparkles, Plug, ShieldCheck } from "lucide-react";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { Button } from "@/components/ui/button";
-import { PhoneMockup } from "@/components/PhoneMockup";
+import { PhoneMockup, PhoneFrame } from "@/components/PhoneMockup";
+import { FieldCaptureMockup } from "@/components/FieldCaptureMockup";
+import { DetectionModelsMockup } from "@/components/DetectionModelsMockup";
+import { GRAFFITI_DETECTION } from "@/components/captureScenes";
 import { ScreenGallery } from "@/components/ScreenGallery";
 import { UseCaseTicker } from "@/components/UseCaseTicker";
 import { FrameLogMockup } from "@/components/FrameLogMockup";
@@ -82,7 +85,7 @@ export default function Home() {
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed">
-              Frame-by-frame GPS tagging, speed-adaptive capture, and expert manual mode with coverage accountability — simple enough for everyone on your team.
+              Frame-by-frame GPS tagging, speed-adaptive capture, and live detection with your own model — simple enough for everyone on your team.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 pt-2">
               <Button asChild size="lg" className="font-display font-semibold group h-13 px-8 text-base">
@@ -140,8 +143,62 @@ export default function Home() {
         </div>
       </section>
 
+      {/* LIVE DETECTION */}
+      <section id="detection" className="py-28">
+        <div className="container mx-auto px-4">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div className="flex flex-col gap-10">
+              <div>
+                <div className="inline-flex items-center gap-2 bg-[#8E4EF0]/12 border border-[#8E4EF0]/35 px-4 py-1.5 text-sm font-semibold tracking-wide text-[#B692F8] rounded-full w-fit mb-6">
+                  <span className="w-2 h-2 rounded-full bg-[#8E4EF0]" />
+                  New in version 1.2
+                </div>
+                <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-5">Live detection, with your model.</h2>
+                <p className="text-muted-foreground text-xl leading-relaxed">
+                  Run an object-detection model on your photos as you capture. Each hit shows on the camera, on the session map and in the photo viewer, with the GPS position of the photo it was found in.
+                </p>
+              </div>
+              <div className="flex flex-col gap-9">
+                <div className="flex gap-5">
+                  <Plug className="w-8 h-8 shrink-0 text-[#A77BF5] mt-1" />
+                  <div>
+                    <h4 className="font-display font-semibold text-xl mb-2">Connect your own model</h4>
+                    <p className="text-muted-foreground text-lg leading-relaxed">Already trained a model for what you inspect? Connect it from Roboflow, Ultralytics, Hugging Face or your own HTTPS endpoint, and Geospector runs it on every photo.</p>
+                  </div>
+                </div>
+                <div className="flex gap-5">
+                  <Sparkles className="w-8 h-8 shrink-0 text-[#A77BF5] mt-1" />
+                  <div>
+                    <h4 className="font-display font-semibold text-xl mb-2">Or start with an example</h4>
+                    <p className="text-muted-foreground text-lg leading-relaxed">Stop signs, crosswalks, illegal dumping and fire hydrants are ready to add with one tap, with a monthly allowance of example detections.</p>
+                  </div>
+                </div>
+                <div className="flex gap-5">
+                  <ShieldCheck className="w-8 h-8 shrink-0 text-[#A77BF5] mt-1" />
+                  <div>
+                    <h4 className="font-display font-semibold text-xl mb-2">You decide what gets sent</h4>
+                    <p className="text-muted-foreground text-lg leading-relaxed">Photos go to a model's service only after you agree to a notice naming it, and you can stop at any time.</p>
+                  </div>
+                </div>
+              </div>
+              <p className="text-base text-muted-foreground">
+                Live Detection is included with every Geospector Pro subscription.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-5 sm:gap-8 w-full max-w-[560px] mx-auto">
+              <PhoneFrame label="A hit on the camera">
+                <FieldCaptureMockup {...GRAFFITI_DETECTION} />
+              </PhoneFrame>
+              <PhoneFrame label="Example models and your own">
+                <DetectionModelsMockup />
+              </PhoneFrame>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* WORKFLOW */}
-      <section id="workflow" className="py-28">
+      <section id="workflow" className="py-28 bg-card border-y border-border">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="order-2 lg:order-1 aspect-square w-full overflow-hidden rounded-xl border border-border/40">
@@ -183,7 +240,7 @@ export default function Home() {
       </section>
 
       {/* SPECS */}
-      <section id="specs" className="py-28 bg-card border-y border-border">
+      <section id="specs" className="py-28">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-5">Built different. By design.</h2>
@@ -192,28 +249,28 @@ export default function Home() {
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div className="border border-border/60 p-8 bg-background/60 rounded-lg">
+            <div className="border border-border/60 p-8 bg-card rounded-lg">
               <div className="flex items-center gap-2 mb-5">
                 <span className="w-6 h-6 rounded-full bg-primary/20 text-primary text-xs font-bold flex items-center justify-center">1</span>
                 <span className="text-sm font-semibold text-foreground/80 tracking-wide">Frame Telemetry</span>
               </div>
               <p className="text-lg text-muted-foreground leading-relaxed">GPS on every frame and photo — not the session. Every pixel of footage has an exact, retrievable position on Earth.</p>
             </div>
-            <div className="border border-border/60 p-8 bg-background/60 rounded-lg">
+            <div className="border border-border/60 p-8 bg-card rounded-lg">
               <div className="flex items-center gap-2 mb-5">
                 <span className="w-6 h-6 rounded-full bg-primary/20 text-primary text-xs font-bold flex items-center justify-center">2</span>
                 <span className="text-sm font-semibold text-foreground/80 tracking-wide">Adaptive FPS</span>
               </div>
               <p className="text-lg text-muted-foreground leading-relaxed">Vehicle speed drives the frame rate in real-time. No missed coverage. No wasted storage. Fixed interval when you need it.</p>
             </div>
-            <div className="border border-border/60 p-8 bg-background/60 rounded-lg">
+            <div className="border border-border/60 p-8 bg-card rounded-lg">
               <div className="flex items-center gap-2 mb-5">
                 <span className="w-6 h-6 rounded-full bg-primary/20 text-primary text-xs font-bold flex items-center justify-center">3</span>
                 <span className="text-sm font-semibold text-foreground/80 tracking-wide">Video + Photo Modes</span>
               </div>
               <p className="text-lg text-muted-foreground leading-relaxed">Continuous GPS-tagged video or deliberate photo capture — each with fixed-rate or speed-adaptive FPS. Same GPS record throughout, full spatial accountability.</p>
             </div>
-            <div className="border border-border/60 p-8 bg-background/60 rounded-lg">
+            <div className="border border-border/60 p-8 bg-card rounded-lg">
               <div className="flex items-center gap-2 mb-5">
                 <span className="w-6 h-6 rounded-full bg-primary/20 text-primary text-xs font-bold flex items-center justify-center">4</span>
                 <span className="text-sm font-semibold text-foreground/80 tracking-wide">GIS-Ready Exports</span>

@@ -3,9 +3,10 @@ import { SCENES, type Scene, type SceneAccent } from "@/components/captureScenes
 
 const ACCENT: Record<SceneAccent, { border: string; glow: string }> = {
   red:   { border: "#FF3B30", glow: "rgba(255,59,48,0.30)" },
-  green: { border: "#00FF88", glow: "rgba(0,255,136,0.24)" },
+  green: { border: "#34C759", glow: "rgba(52,199,89,0.24)" },
   blue:  { border: "#0A84FF", glow: "rgba(10,132,255,0.28)" },
   amber: { border: "#FFB800", glow: "rgba(255,184,0,0.26)" },
+  violet: { border: "#A77BF5", glow: "rgba(142,78,240,0.30)" },
 };
 
 interface CardProps extends Scene {
@@ -75,7 +76,7 @@ export function ScreenGallery() {
           Built for the field.
         </h2>
         <p className="text-muted-foreground text-lg max-w-md mx-auto">
-          Roads, trees, benches, signs, trails, drains, wildlife — if it has a location, document it.
+          Roads, trees, benches, signs, trails, drains, wildlife. If it has a location, document it, and let a model point out what matters.
         </p>
       </div>
 

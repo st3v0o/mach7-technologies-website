@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import { SCENES } from "@/components/captureScenes";
 
 export function PhoneMockup() {
@@ -52,6 +52,23 @@ export function PhoneMockup() {
           />
         ))}
       </div>
+    </div>
+  );
+}
+
+/** A still phone around one drawn screen. */
+export function PhoneFrame({ children, label }: { children: ReactNode; label?: string }) {
+  return (
+    <div className="flex flex-col items-center gap-3 w-full select-none">
+      <div
+        className="w-full rounded-[2.2rem] bg-[#1c1c20] p-[7px]"
+        style={{ boxShadow: "0 30px 80px rgba(0,0,0,0.6), 0 0 0 1px #2c2c32, inset 0 0 0 1px #3a3a42" }}
+      >
+        <div className="relative overflow-hidden rounded-[1.8rem] bg-black" style={{ aspectRatio: "402 / 874" }}>
+          {children}
+        </div>
+      </div>
+      {label && <p className="text-sm text-muted-foreground text-center">{label}</p>}
     </div>
   );
 }

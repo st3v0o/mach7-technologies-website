@@ -14,6 +14,7 @@ function quadBezierY(
   return (1 - t) * (1 - t) * p0[1] + 2 * t * (1 - t) * p1[1] + t * t * p2[1];
 }
 
+/** The Sessions map in the app's light look: each session a colour, detections in violet. */
 export function FrameLogMockup() {
   const blueH = Array.from({ length: 33 }, (_, i) => ({
     cx: 47 + (i * 255) / 32,
@@ -55,23 +56,23 @@ export function FrameLogMockup() {
       viewBox="0 0 600 600"
       className="w-full h-full"
       role="img"
-      aria-label="Geospector Frame Log — GPS route map showing four capture sessions on Apr 7 with 58 total frames plotted"
+      aria-label="Geospector Sessions map: four capture sessions on Apr 7 with 58 frames plotted, and three detections marked"
       xmlns="http://www.w3.org/2000/svg"
     >
       {/* ── MAP BASE ─────────────────────────────── */}
-      {/* Base teal-dark background matching app map style */}
-      <rect width="600" height="475" fill="#0e1a18" />
+      {/* Light map, as in the app's Sessions map */}
+      <rect width="600" height="475" fill="#EEF0EA" />
 
       {/* Park / vegetation fills */}
-      <polygon points="0,0 200,0 240,68 178,122 52,112 0,62"           fill="#0a1a10" />
-      <polygon points="308,0 600,0 600,158 515,132 388,82 302,40"      fill="#0a1a10" />
-      <polygon points="435,158 600,143 600,318 538,346 428,302 415,232" fill="#0c1c12" />
-      <polygon points="0,425 90,410 110,450 60,475 0,475"               fill="#0a1a10" />
+      <polygon points="0,0 200,0 240,68 178,122 52,112 0,62"           fill="#D3E5C8" />
+      <polygon points="308,0 600,0 600,158 515,132 388,82 302,40"      fill="#D3E5C8" />
+      <polygon points="435,158 600,143 600,318 538,346 428,302 415,232" fill="#D3E5C8" />
+      <polygon points="0,425 90,410 110,450 60,475 0,475"               fill="#D3E5C8" />
 
       {/* Water bodies */}
-      <ellipse cx="416" cy="378" rx="52" ry="30" fill="#0e2a50" />
-      <ellipse cx="377" cy="403" rx="28" ry="16" fill="#0e2a50" />
-      <path d="M 416 348 Q 400 362 377 387" stroke="#0e2a50" strokeWidth="8" fill="none" strokeLinecap="round" />
+      <ellipse cx="416" cy="378" rx="52" ry="30" fill="#A9CBEA" />
+      <ellipse cx="377" cy="403" rx="28" ry="16" fill="#A9CBEA" />
+      <path d="M 416 348 Q 400 362 377 387" stroke="#A9CBEA" strokeWidth="8" fill="none" strokeLinecap="round" />
 
       {/* ── PARCELS / CITY BLOCKS ────────────────── */}
       {[
@@ -84,50 +85,50 @@ export function FrameLogMockup() {
         [240, 132, 38, 34], [240, 174, 38, 34],
         [286, 132, 38, 34], [286, 174, 38, 34],
       ].map(([x, y, w, h], i) => (
-        <rect key={i} x={x} y={y} width={w} height={h} fill="#1f2e2b" />
+        <rect key={i} x={x} y={y} width={w} height={h} fill="#E2E2DB" />
       ))}
 
       {/* ── ROAD NETWORK ─────────────────────────── */}
 
       {/* Residential NS streets — casing */}
       {[65, 120, 178, 238, 338, 398, 463, 532].map((x) => (
-        <line key={`nsc${x}`} x1={x} y1="0" x2={x} y2="475" stroke="#0c1614" strokeWidth="5" />
+        <line key={`nsc${x}`} x1={x} y1="0" x2={x} y2="475" stroke="#D2D2CA" strokeWidth="5" />
       ))}
       {/* Residential NS streets — fill */}
       {[65, 120, 178, 238, 338, 398, 463, 532].map((x) => (
-        <line key={`nsf${x}`} x1={x} y1="0" x2={x} y2="475" stroke="#2a3f3a" strokeWidth="3" />
+        <line key={`nsf${x}`} x1={x} y1="0" x2={x} y2="475" stroke="#FFFFFF" strokeWidth="3" />
       ))}
 
       {/* Residential EW streets — casing */}
       {[168, 213, 293, 328, 366, 408, 443].map((y) => (
-        <line key={`ewc${y}`} x1="0" y1={y} x2="600" y2={y} stroke="#0c1614" strokeWidth="5" />
+        <line key={`ewc${y}`} x1="0" y1={y} x2="600" y2={y} stroke="#D2D2CA" strokeWidth="5" />
       ))}
       {/* Residential EW streets — fill */}
       {[168, 213, 293, 328, 366, 408, 443].map((y) => (
-        <line key={`ewf${y}`} x1="0" y1={y} x2="600" y2={y} stroke="#2a3f3a" strokeWidth="3" />
+        <line key={`ewf${y}`} x1="0" y1={y} x2="600" y2={y} stroke="#FFFFFF" strokeWidth="3" />
       ))}
 
       {/* Arterial EW (route road y≈265) — casing */}
-      <line x1="0" y1="265" x2="600" y2="265" stroke="#0d1816" strokeWidth="9" />
+      <line x1="0" y1="265" x2="600" y2="265" stroke="#D2D2CA" strokeWidth="9" />
       {/* Arterial EW — fill */}
-      <line x1="0" y1="265" x2="600" y2="265" stroke="#3d5750" strokeWidth="5.5" />
+      <line x1="0" y1="265" x2="600" y2="265" stroke="#FFFFFF" strokeWidth="5.5" />
 
       {/* Arterial NS (x≈302) — casing */}
-      <line x1="302" y1="0" x2="302" y2="270" stroke="#0d1816" strokeWidth="9" />
+      <line x1="302" y1="0" x2="302" y2="270" stroke="#D2D2CA" strokeWidth="9" />
       {/* Arterial NS — fill */}
-      <line x1="302" y1="0" x2="302" y2="270" stroke="#3d5750" strokeWidth="5.5" />
+      <line x1="302" y1="0" x2="302" y2="270" stroke="#FFFFFF" strokeWidth="5.5" />
 
       {/* US-60 (y≈305, slightly curved) — casing */}
-      <path d="M 0 310 Q 210 304 432 308 Q 522 310 600 305" stroke="#0e1a18" strokeWidth="10" fill="none" />
+      <path d="M 0 310 Q 210 304 432 308 Q 522 310 600 305" stroke="#D9C27A" strokeWidth="10" fill="none" />
       {/* US-60 — fill */}
-      <path d="M 0 310 Q 210 304 432 308 Q 522 310 600 305" stroke="#4a6860" strokeWidth="6.5" fill="none" />
+      <path d="M 0 310 Q 210 304 432 308 Q 522 310 600 305" stroke="#FBE9A6" strokeWidth="6.5" fill="none" />
 
       {/* I-64 diagonal highway — outer casing */}
-      <path d="M -15 68 Q 105 93 205 118 Q 355 154 615 192" stroke="#0a1210" strokeWidth="22" fill="none" strokeLinecap="round" />
+      <path d="M -15 68 Q 105 93 205 118 Q 355 154 615 192" stroke="#D0A948" strokeWidth="22" fill="none" strokeLinecap="round" />
       {/* I-64 — road fill */}
-      <path d="M -15 68 Q 105 93 205 118 Q 355 154 615 192" stroke="#5a7870" strokeWidth="14" fill="none" strokeLinecap="round" />
+      <path d="M -15 68 Q 105 93 205 118 Q 355 154 615 192" stroke="#F6CF65" strokeWidth="14" fill="none" strokeLinecap="round" />
       {/* I-64 — center divider */}
-      <path d="M -15 68 Q 105 93 205 118 Q 355 154 615 192" stroke="#0e1a18" strokeWidth="1.5" strokeDasharray="14,9" fill="none" />
+      <path d="M -15 68 Q 105 93 205 118 Q 355 154 615 192" stroke="#FFFFFF" strokeWidth="1.5" strokeDasharray="14,9" fill="none" />
 
       {/* ── HIGHWAY SHIELDS ──────────────────────── */}
 
@@ -149,7 +150,7 @@ export function FrameLogMockup() {
       </g>
 
       {/* Road label */}
-      <text x="9" y="260" fontFamily={FONT} fontSize="7.5" fill="rgba(255,255,255,0.35)" fontWeight="600" letterSpacing="0.08em">
+      <text x="9" y="260" fontFamily={FONT} fontSize="7.5" fill="rgba(0,0,0,0.45)" fontWeight="600" letterSpacing="0.08em">
         WILLIAMSBURG RD
       </text>
 
@@ -157,24 +158,32 @@ export function FrameLogMockup() {
 
       {/* Blue — video (46) */}
       {blueDots.map((d, i) => (
-        <circle key={`b${i}`} cx={d.cx} cy={d.cy} r="5.5" fill="#4a8dff" stroke="rgba(255,255,255,0.9)" strokeWidth="1.5" />
+        <circle key={`b${i}`} cx={d.cx} cy={d.cy} r="5.5" fill="#4a8dff" stroke="#FFFFFF" strokeWidth="1.5" />
       ))}
       {/* Green — photo (6) */}
       {greenDots.map((d, i) => (
-        <circle key={`g${i}`} cx={d.cx} cy={d.cy} r="5.5" fill="#3dc87e" stroke="rgba(255,255,255,0.9)" strokeWidth="1.5" />
+        <circle key={`g${i}`} cx={d.cx} cy={d.cy} r="5.5" fill="#3dc87e" stroke="#FFFFFF" strokeWidth="1.5" />
       ))}
       {/* Yellow — photo (2) */}
       {yellowDots.map((d, i) => (
-        <circle key={`y${i}`} cx={d.cx} cy={d.cy} r="5.5" fill="#f0b03a" stroke="rgba(255,255,255,0.9)" strokeWidth="1.5" />
+        <circle key={`y${i}`} cx={d.cx} cy={d.cy} r="5.5" fill="#f0b03a" stroke="#FFFFFF" strokeWidth="1.5" />
       ))}
       {/* Red — video (4) */}
       {redDots.map((d, i) => (
-        <circle key={`r${i}`} cx={d.cx} cy={d.cy} r="5.5" fill="#ff4444" stroke="rgba(255,255,255,0.9)" strokeWidth="1.5" />
+        <circle key={`r${i}`} cx={d.cx} cy={d.cy} r="5.5" fill="#ff4444" stroke="#FFFFFF" strokeWidth="1.5" />
+      ))}
+
+      {/* Violet — detections along the video route */}
+      {[blueH[6], blueH[19], blueV[8]].map((d, i) => (
+        <g key={`d${i}`}>
+          <circle cx={d.cx} cy={d.cy} r="11" fill="#8E4EF0" fillOpacity="0.22" />
+          <circle cx={d.cx} cy={d.cy} r="7" fill="#8E4EF0" stroke="#FFFFFF" strokeWidth="2" />
+        </g>
       ))}
 
       {/* ── LEGEND PANEL ─────────────────────────── */}
-      <rect x="0" y="475" width="600" height="125" fill="#090e14" />
-      <line x1="0" y1="475" x2="600" y2="475" stroke="#182535" strokeWidth="1" />
+      <rect x="0" y="475" width="600" height="125" fill="#F6F6F4" />
+      <line x1="0" y1="475" x2="600" y2="475" stroke="rgba(0,0,0,0.12)" strokeWidth="1" />
 
       {sessions.map((s, i) => {
         const cy = 498 + i * 30;
@@ -186,14 +195,14 @@ export function FrameLogMockup() {
             {/* Icon — camera or video */}
             {s.isVideo ? (
               <g transform={`translate(38, ${cy - 6})`}>
-                <rect x="0" y="1" width="11" height="9" rx="1.5" fill="none" stroke="rgba(255,255,255,0.5)" strokeWidth="1.3" />
-                <polygon points="12,2 16,5.5 12,9" fill="rgba(255,255,255,0.5)" />
+                <rect x="0" y="1" width="11" height="9" rx="1.5" fill="none" stroke="rgba(0,0,0,0.5)" strokeWidth="1.3" />
+                <polygon points="12,2 16,5.5 12,9" fill="rgba(0,0,0,0.5)" />
               </g>
             ) : (
               <g transform={`translate(38, ${cy - 6})`}>
-                <rect x="0" y="2" width="14" height="9.5" rx="1.5" fill="none" stroke="rgba(255,255,255,0.5)" strokeWidth="1.3" />
-                <circle cx="7" cy="7" r="2.8" fill="none" stroke="rgba(255,255,255,0.5)" strokeWidth="1.2" />
-                <rect x="4.5" y="0" width="5" height="2" rx="0.5" fill="rgba(255,255,255,0.5)" />
+                <rect x="0" y="2" width="14" height="9.5" rx="1.5" fill="none" stroke="rgba(0,0,0,0.5)" strokeWidth="1.3" />
+                <circle cx="7" cy="7" r="2.8" fill="none" stroke="rgba(0,0,0,0.5)" strokeWidth="1.2" />
+                <rect x="4.5" y="0" width="5" height="2" rx="0.5" fill="rgba(0,0,0,0.5)" />
               </g>
             )}
 
@@ -203,13 +212,15 @@ export function FrameLogMockup() {
               y={cy + 5}
               fontFamily={FONT}
               fontSize="14"
-              fill="rgba(255,255,255,0.88)"
+              fill="#111114"
             >
               {s.label}
             </text>
           </g>
         );
       })}
+      <circle cx="400" cy="498" r="8" fill="#8E4EF0" />
+      <text x="418" y="503" fontFamily={FONT} fontSize="14" fill="#111114">3 stop signs detected</text>
     </svg>
   );
 }
