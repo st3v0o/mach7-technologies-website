@@ -151,7 +151,7 @@ export default function Home() {
               <div>
                 <div className="inline-flex items-center gap-2 bg-[#8E4EF0]/12 border border-[#8E4EF0]/35 px-4 py-1.5 text-sm font-semibold tracking-wide text-[#B692F8] rounded-full w-fit mb-6">
                   <span className="w-2 h-2 rounded-full bg-[#8E4EF0]" />
-                  New in version 1.2
+                  Coming in version 1.2
                 </div>
                 <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-5">Live detection, with your model.</h2>
                 <p className="text-muted-foreground text-xl leading-relaxed">
