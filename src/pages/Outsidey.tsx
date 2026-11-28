@@ -47,7 +47,7 @@ function OutsideyPhone() {
 }
 
 const FEATURES: { icon: typeof Fish; title: string; text: string; plus?: boolean }[] = [
-  { icon: ShieldCheck, title: "A rating for every place", text: "Each trail, campground, fishing spot and boat ramp is rated Good to go, Go with care or Not today. Tap a place to see the reasons, each with a link to its source." },
+  { icon: ShieldCheck, title: "A rating for every place", text: "Each trail, campground, fishing spot and boat ramp is rated “Good to go,” “Go with care” or “Not today.” Tap a place to see the reasons, each with a link to its source." },
   { icon: Mountain, title: "Closures", text: "Park, forest and refuge closures, hunting seasons on public land, burn bans and road closures, from the agencies that post them." },
   { icon: Waves, title: "Rivers, lakes and tides", text: "River levels and flows, lake levels compared with normal, tides at coastal ramps, and beach and algae advisories. It also flags the days after heavy rain when swimming isn't advised." },
   { icon: Fish, title: "Trout stocking", text: "The date each stream and lake was last stocked, and its regulations in plain words: catch and release, delayed harvest, special limits." },
@@ -125,7 +125,7 @@ export default function Outsidey() {
             <div className="flex-1">
               <h3 className="font-display font-semibold text-2xl mb-2">Outsidey Plus</h3>
               <p className="text-muted-foreground leading-relaxed text-lg">
-                Outsidey Plus is an optional subscription for trout anglers. It adds Trout near you, which ranks the stocked waters near you for today or the weekend and shows upcoming stocking dates where the state publishes a schedule. Everything else in the app stays free.
+                Outsidey Plus is an optional subscription for trout anglers. It adds “Trout near you,” which ranks the stocked waters near you for today or the weekend and shows upcoming stocking dates where the state publishes a schedule. Everything else in the app stays free.
               </p>
             </div>
             <div className="shrink-0 md:text-right">
@@ -149,7 +149,7 @@ export default function Outsidey() {
             <div className="flex flex-col gap-10">
               {[
                 ["It reads the sources", "National Weather Service forecasts and alerts, USGS river gauges, Corps of Engineers lakes, National Park Service and Forest Service alerts, state parks, wildlife agencies, wildfires, air quality and county park notices."],
-                ["It rates each place", "Good to go, Go with care or Not today, with the reasons listed and a link to where each one came from."],
+                ["It rates each place", "Each place gets one of three ratings: “Good to go,” “Go with care” or “Not today.” The reasons are listed under it, each with a link to where it came from."],
                 ["It tells you what changed", "Save a place and you get one notification in the morning when something changes there: a trail closes, a stream is stocked, a river comes up. You can also put saved places on your Home Screen as a widget."],
               ].map(([title, text], i) => (
                 <div key={title} className="flex gap-5">
