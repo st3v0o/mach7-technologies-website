@@ -1,15 +1,24 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, Bell, CalendarDays, Fish, ListOrdered, Map, Mountain, ShieldCheck, Sparkles, Tent, Waves } from "lucide-react";
+import { ArrowRight, Bell, CalendarDays, Fish, Layers, ListOrdered, Map, MapPin, Mountain, ShieldCheck, Sparkles, Target, Tent, Waves } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { OUTSIDEY_APP_STORE_URL, OUTSIDEY_SITE_URL } from "@/lib/links";
 
 const SHOTS = [
   { src: "/outsidey/1-map.jpg", label: "The map: every place rated for today" },
   { src: "/outsidey/2-detail.jpg", label: "Why a place got its rating, with links to the sources" },
-  { src: "/outsidey/3-weekend.jpg", label: "Saturday and Sunday forecasts" },
-  { src: "/outsidey/4-closed.jpg", label: "Closures from parks and forests" },
-  { src: "/outsidey/5-fish.jpg", label: "Trout stocking dates and river conditions" },
-  { src: "/outsidey/6-water.jpg", label: "River levels, tides and water quality" },
+  { src: "/outsidey/3-stocking.jpg", label: "The stocking map: waters colored by how recently they were stocked" },
+  { src: "/outsidey/4-trout.jpg", label: "Trout near you, ranked for today or the weekend" },
+  { src: "/outsidey/5-weekend.jpg", label: "Saturday and Sunday forecasts" },
+  { src: "/outsidey/6-pin.jpg", label: "Press and hold the map to drop a pin and check nearby" },
+  { src: "/outsidey/7-nottoday.jpg", label: "A place rated “Not today,” and why" },
+];
+
+// New in the latest version (1.4). Plus marks what needs the optional subscription.
+const NEW = [
+  { icon: Target, title: "Hunt tab", text: "Public hunting lands now have their own tab, checked every morning like the rest of the app.", plus: false },
+  { icon: Layers, title: "Stocking map", text: "Shows every stocked water on the map, colored by how recently it was stocked, with the number of days since.", plus: true },
+  { icon: MapPin, title: "Check near any place", text: "Press and hold the map to drop a pin, type an address or GPS coordinates, or tap “Check nearby” on a place.", plus: false },
+  { icon: Fish, title: "Catfish ponds", text: "“Trout near you” can now rank community ponds stocked with catfish, in states that stock them.", plus: true },
 ];
 
 // The states live in the app today (the site's daily build adds them one at a time).
@@ -48,11 +57,11 @@ function OutsideyPhone() {
 
 const FEATURES: { icon: typeof Fish; title: string; text: string; plus?: boolean }[] = [
   { icon: ShieldCheck, title: "A rating for every place", text: "Each trail, campground, fishing spot and boat ramp is rated “Good to go,” “Go with care” or “Not today.” Tap a place to see the reasons, each with a link to its source." },
-  { icon: Mountain, title: "Closures", text: "Park, forest and refuge closures, hunting seasons on public land, burn bans and road closures, from the agencies that post them." },
+  { icon: Mountain, title: "Closures", text: "Park, forest and refuge closures, hunting seasons on public land, burn bans and road closures, from the agencies that post them. Public hunting lands have their own tab." },
   { icon: Waves, title: "Rivers, lakes and tides", text: "River levels and flows, lake levels compared with normal, tides at coastal ramps, and beach and algae advisories. It also flags the days after heavy rain when swimming isn't advised." },
   { icon: Fish, title: "Trout stocking", text: "The date each stream and lake was last stocked, and its regulations in plain words: catch and release, delayed harvest, special limits." },
   { icon: CalendarDays, title: "The weekend ahead", text: "Switch to Saturday or Sunday to see that day's forecast, closures and hunting days, and when storms are likely to start. Outsidey also shows sunset, so you know how much daylight you have." },
-  { icon: ListOrdered, title: "Trout near you", text: "With Outsidey Plus, see the stocked waters near you ranked for today or the weekend by how recently they were stocked, river flow and water temperature.", plus: true },
+  { icon: ListOrdered, title: "Trout near you", text: "With Outsidey Plus, see the stocked waters near you, or near any address or pin, ranked for today or the weekend by how recently they were stocked, river flow and water temperature.", plus: true },
 ];
 
 export default function Outsidey() {
@@ -89,9 +98,9 @@ export default function Outsidey() {
               </Button>
             </div>
             <p className="text-sm text-muted-foreground">No account, no ads, no tracking. Your location stays on your phone.</p>
-            <a href="#plus" className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline w-fit">
+            <a href="#new" className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline w-fit">
               <Sparkles className="w-4 h-4" />
-              New: Outsidey Plus shows the best stocked trout waters near you
+              New in version 1.4: a Hunt tab, a stocking map and a pin you can drop anywhere
             </a>
           </div>
           <div className="mx-auto w-full lg:pt-6" style={{ maxWidth: "340px" }}>
@@ -100,13 +109,56 @@ export default function Outsidey() {
         </div>
       </section>
 
+      {/* NEW IN THIS VERSION */}
+      <section id="new" className="py-28 bg-card border-y border-border">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mb-16">
+            <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-5">New in version 1.4</h2>
+            <p className="text-muted-foreground text-xl leading-relaxed">
+              Version 1.4 adds a tab for public hunting lands, a map of recently stocked waters, and a way to check around any spot you pick.
+            </p>
+          </div>
+          <div className="grid lg:grid-cols-[1fr_auto] gap-12 items-center">
+            <div className="grid sm:grid-cols-2 gap-6">
+              {NEW.map(({ icon: Icon, title, text, plus }) => (
+                <div key={title} className="p-8 border border-border/60 bg-background/60 rounded-lg flex flex-col gap-4">
+                  <div className="flex items-center justify-between">
+                    <Icon className="w-9 h-9 text-primary" />
+                    {plus ? <span className="text-xs font-bold tracking-wider px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300">PLUS</span> : null}
+                  </div>
+                  <h3 className="font-display font-semibold text-2xl">{title}</h3>
+                  <p className="text-muted-foreground leading-relaxed text-lg">{text}</p>
+                </div>
+              ))}
+            </div>
+            <div className="grid grid-cols-2 gap-4 w-full max-w-md mx-auto lg:w-[340px] xl:w-[420px]">
+              {[SHOTS[2], SHOTS[5]].map((s) => (
+                <img key={s.src} src={s.src} alt={s.label} loading="lazy" className="w-full rounded-[1.6rem] border border-border/60 shadow-2xl" />
+              ))}
+            </div>
+          </div>
+          <div id="plus" className="mt-12 p-8 border border-amber-400/30 bg-amber-400/5 rounded-lg flex flex-col md:flex-row md:items-center gap-6 scroll-mt-24">
+            <div className="flex-1">
+              <h3 className="font-display font-semibold text-2xl mb-2">Outsidey Plus</h3>
+              <p className="text-muted-foreground leading-relaxed text-lg">
+                Outsidey Plus is an optional subscription for trout anglers. It adds “Trout near you,” which ranks the stocked waters near you, or near any address or pin, for today or the weekend. It also adds the stocking map and catfish ponds. Everything else in the app stays free.
+              </p>
+            </div>
+            <div className="shrink-0 md:text-right">
+              <div className="font-display text-3xl font-bold text-amber-300">7 days free</div>
+              <div className="text-muted-foreground mt-1">then $19.99 a year in the US</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* FEATURES */}
-      <section id="features" className="py-28 bg-card border-y border-border">
+      <section id="features" className="py-28">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mb-16">
             <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-5">What Outsidey checks</h2>
             <p className="text-muted-foreground text-xl leading-relaxed">
-              Trails, campgrounds, fishing spots and boat ramps, checked every morning against the agencies that manage them.
+              Trails, campgrounds, fishing spots, boat ramps and public hunting lands, checked every morning against the agencies that manage them.
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -121,23 +173,11 @@ export default function Outsidey() {
               </div>
             ))}
           </div>
-          <div id="plus" className="mt-12 p-8 border border-amber-400/30 bg-amber-400/5 rounded-lg flex flex-col md:flex-row md:items-center gap-6 scroll-mt-24">
-            <div className="flex-1">
-              <h3 className="font-display font-semibold text-2xl mb-2">Outsidey Plus</h3>
-              <p className="text-muted-foreground leading-relaxed text-lg">
-                Outsidey Plus is an optional subscription for trout anglers. It adds “Trout near you,” which ranks the stocked waters near you for today or the weekend and shows upcoming stocking dates where the state publishes a schedule. Everything else in the app stays free.
-              </p>
-            </div>
-            <div className="shrink-0 md:text-right">
-              <div className="font-display text-3xl font-bold text-amber-300">7 days free</div>
-              <div className="text-muted-foreground mt-1">then $19.99 a year in the US</div>
-            </div>
-          </div>
         </div>
       </section>
 
       {/* HOW IT WORKS */}
-      <section id="how" className="py-28">
+      <section id="how" className="py-28 bg-card border-y border-border">
         <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-16 items-center">
           <div className="flex flex-col gap-12">
             <div>
@@ -163,7 +203,7 @@ export default function Outsidey() {
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4 max-w-md mx-auto w-full">
-            {SHOTS.slice(1, 3).map((s) => (
+            {[SHOTS[1], SHOTS[6]].map((s) => (
               <img key={s.src} src={s.src} alt={s.label} loading="lazy" className="w-full rounded-[1.6rem] border border-border/60 shadow-2xl" />
             ))}
           </div>
@@ -171,7 +211,7 @@ export default function Outsidey() {
       </section>
 
       {/* STATES */}
-      <section id="states" className="py-28 bg-card border-y border-border">
+      <section id="states" className="py-28">
         <div className="container mx-auto px-4 text-center">
           <div className="max-w-2xl mx-auto mb-12">
             <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-5">All 50 states, plus DC.</h2>
@@ -200,7 +240,7 @@ export default function Outsidey() {
       </section>
 
       {/* SCREENSHOTS */}
-      <section id="screenshots" className="py-28">
+      <section id="screenshots" className="py-28 bg-card border-y border-border">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mb-14">
             <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-5">Screenshots</h2>

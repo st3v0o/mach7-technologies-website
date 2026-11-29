@@ -38,10 +38,11 @@ export const PRODUCTS: Product[] = [
     path: "/outsidey",
     name: "OUTSIDEY",
     mark: "OY",
-    tagline: "Where can I go today? Closures, river levels, trout stocking and weather for every trail, campground and boat ramp, checked every morning from public agency data.",
+    tagline: "Where can I go today? Closures, river levels, trout stocking and weather for every trail, campground, boat ramp and public hunting land, checked every morning from public agency data.",
     title: "Outsidey | Where Can I Go Today?",
     appStoreUrl: OUTSIDEY_APP_STORE_URL,
     nav: [
+      { href: "#new", label: "New" },
       { href: "#features", label: "Features" },
       { href: "#how", label: "How it works" },
       { href: "#states", label: "States" },
