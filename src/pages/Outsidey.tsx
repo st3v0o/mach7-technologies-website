@@ -64,6 +64,20 @@ const FEATURES: { icon: typeof Fish; title: string; text: string; plus?: boolean
   { icon: ListOrdered, title: "Trout near you", text: "With Outsidey Plus, see the stocked waters near you, or near any address or pin, ranked for today or the weekend by how recently they were stocked, river flow and water temperature.", plus: true },
 ];
 
+// Sends an event to Google Analytics (the tag is in index.html). Does nothing if the tag was blocked.
+function track(event: string, params: Record<string, string> = {}) {
+  const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+  gtag?.("event", event, { app: "outsidey", ...params });
+}
+
+// Where on the page an App Store link sits, for the app_store_click event.
+function placement(a: Element) {
+  if (a.closest("[role=dialog]")) return "welcome_card";
+  if (a.closest("nav, header")) return "navbar";
+  if (a.closest("footer")) return "footer";
+  return a.closest("section")?.id || "hero";
+}
+
 // A welcome card for people who arrive from an ad (?ct=<campaign>). It sits at the bottom of the screen, leaves the
 // page readable behind it and closes for good in that tab. The trial itself can only be started inside the app.
 function AdWelcome() {
@@ -73,10 +87,14 @@ function AdWelcome() {
     sessionStorage.setItem("outsidey-welcome", "closed");
     setOpen(false);
   };
+  const dismiss = () => {
+    track("ad_welcome_close");
+    close();
+  };
   return (
     <div role="dialog" aria-label="Try Outsidey Plus free for 7 days" className="fixed inset-x-0 bottom-0 z-50 p-3 sm:p-5 pointer-events-none">
       <div className="pointer-events-auto relative mx-auto max-w-lg rounded-xl border border-amber-400/40 bg-card p-5 pr-12 shadow-2xl shadow-black/60">
-        <button type="button" onClick={close} aria-label="Close" className="absolute right-3 top-3 rounded-md p-1.5 text-muted-foreground hover:text-foreground">
+        <button type="button" onClick={dismiss} aria-label="Close" className="absolute right-3 top-3 rounded-md p-1.5 text-muted-foreground hover:text-foreground">
           <X className="h-5 w-5" />
         </button>
         <div className="font-display text-xl font-bold">
@@ -98,6 +116,15 @@ function AdWelcome() {
 }
 
 export default function Outsidey() {
+  // Count taps on any App Store link while this page is open, including the ones in the navbar and footer.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.('a[href*="apps.apple.com"]');
+      if (a) track("app_store_click", { link_placement: placement(a) });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
   return (
     <div className="flex flex-col">
       <AdWelcome />
@@ -291,7 +318,7 @@ export default function Outsidey() {
       </section>
 
       {/* CTA */}
-      <section className="py-32 relative overflow-hidden">
+      <section id="get" className="py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_50%_50%,_hsl(172_66%_50%_/_0.08),_transparent)] -z-10" />
         <div className="container mx-auto px-4 max-w-2xl text-center">
           <Bell className="w-12 h-12 mx-auto text-primary mb-6" />

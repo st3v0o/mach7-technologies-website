@@ -4,6 +4,17 @@
     <!-- Google Analytics — data-cfasync="false" prevents Cloudflare Rocket Loader from stripping the inline init script -->
     <script data-cfasync="false" async src="https://www.googletagmanager.com/gtag/js?id=G-ZW4WK421MW"></script>
     <script data-cfasync="false">
+      // An ad link carries ?ct=<campaign> (e.g. meta-va-trout). Add the matching utm_ values before Analytics reads the
+      // address, so the visit is reported under that campaign. The first word of the name is the channel.
+      (function () {
+        var q = new URLSearchParams(location.search), ct = q.get('ct');
+        if (!ct || !/^[a-z0-9-]{1,40}$/.test(ct) || q.get('utm_source')) return;
+        var channel = ct.split('-')[0];
+        q.set('utm_source', channel === 'meta' ? 'facebook' : channel);
+        q.set('utm_medium', 'paid');
+        q.set('utm_campaign', ct);
+        history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
+      })();
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
