@@ -6,4 +6,6 @@ export const OUTSIDEY_APP_STORE_URL =
   outsideyCampaign && /^[a-z0-9-]{1,40}$/.test(outsideyCampaign)
     ? `https://apps.apple.com/app/apple-store/id6816308640?pt=128826029&ct=${outsideyCampaign}&mt=8`
     : "https://apps.apple.com/app/id6816308640";
+// True when the visitor came from an ad (the page was opened with a valid ?ct=). The Outsidey page then shows a welcome card.
+export const OUTSIDEY_FROM_AD = OUTSIDEY_APP_STORE_URL.includes("&ct=");
 export const OUTSIDEY_SITE_URL = "https://outsidey.mach7technologies.com";

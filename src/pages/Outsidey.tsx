@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, Bell, CalendarDays, Fish, Layers, ListOrdered, Map, MapPin, Mountain, ShieldCheck, Sparkles, Target, Tent, Waves } from "lucide-react";
+import { ArrowRight, X, Bell, CalendarDays, Fish, Layers, ListOrdered, Map, MapPin, Mountain, ShieldCheck, Sparkles, Target, Tent, Waves } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { OUTSIDEY_APP_STORE_URL, OUTSIDEY_SITE_URL } from "@/lib/links";
+import { OUTSIDEY_APP_STORE_URL, OUTSIDEY_FROM_AD, OUTSIDEY_SITE_URL } from "@/lib/links";
 
 const SHOTS = [
   { src: "/outsidey/1-map.jpg", label: "The map: every place rated for today" },
@@ -64,9 +64,43 @@ const FEATURES: { icon: typeof Fish; title: string; text: string; plus?: boolean
   { icon: ListOrdered, title: "Trout near you", text: "With Outsidey Plus, see the stocked waters near you, or near any address or pin, ranked for today or the weekend by how recently they were stocked, river flow and water temperature.", plus: true },
 ];
 
+// A welcome card for people who arrive from an ad (?ct=<campaign>). It sits at the bottom of the screen, leaves the
+// page readable behind it and closes for good in that tab. The trial itself can only be started inside the app.
+function AdWelcome() {
+  const [open, setOpen] = useState(() => OUTSIDEY_FROM_AD && sessionStorage.getItem("outsidey-welcome") !== "closed");
+  if (!open) return null;
+  const close = () => {
+    sessionStorage.setItem("outsidey-welcome", "closed");
+    setOpen(false);
+  };
+  return (
+    <div role="dialog" aria-label="Try Outsidey Plus free for 7 days" className="fixed inset-x-0 bottom-0 z-50 p-3 sm:p-5 pointer-events-none">
+      <div className="pointer-events-auto relative mx-auto max-w-lg rounded-xl border border-amber-400/40 bg-card p-5 pr-12 shadow-2xl shadow-black/60">
+        <button type="button" onClick={close} aria-label="Close" className="absolute right-3 top-3 rounded-md p-1.5 text-muted-foreground hover:text-foreground">
+          <X className="h-5 w-5" />
+        </button>
+        <div className="font-display text-xl font-bold">
+          Try Outsidey Plus <span className="text-amber-300">free for 7 days</span>
+        </div>
+        <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+          Plus ranks the stocked trout waters near you for today or the weekend. Start the trial in the app, under “Trout near you” on the Fish tab. After 7 days it's $19.99 a year in the US.
+        </p>
+        <Button asChild size="lg" className="mt-4 w-full font-display font-semibold group">
+          <a href={OUTSIDEY_APP_STORE_URL} target="_blank" rel="noopener noreferrer" onClick={close}>
+            Download on the App Store
+            <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+          </a>
+        </Button>
+        <p className="mt-2 text-center text-xs text-muted-foreground">The app is free. Plus is optional.</p>
+      </div>
+    </div>
+  );
+}
+
 export default function Outsidey() {
   return (
     <div className="flex flex-col">
+      <AdWelcome />
       {/* HERO */}
       <section className="relative pt-24 pb-20 md:pt-32 md:pb-28 overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_60%_-20%,_hsl(172_66%_50%_/_0.12),_transparent)] -z-10" />
