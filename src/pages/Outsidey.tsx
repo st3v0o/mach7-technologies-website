@@ -55,6 +55,13 @@ function OutsideyPhone() {
   );
 }
 
+// What the optional subscription adds, for the Plus section near the top of the page.
+const PLUS = [
+  { icon: ListOrdered, title: "Trout near you", text: "Ranks the stocked waters near you, or near any address or pin, for today or the weekend, by how recently they were stocked, river flow and water temperature." },
+  { icon: Layers, title: "Stocking map", text: "Shows every stocked water on the map, colored by how recently it was stocked, with the number of days since." },
+  { icon: Fish, title: "Catfish ponds", text: "Ranks community ponds stocked with catfish, in states that stock them." },
+];
+
 const FEATURES: { icon: typeof Fish; title: string; text: string; plus?: boolean }[] = [
   { icon: ShieldCheck, title: "A rating for every place", text: "Each trail, campground, fishing spot and boat ramp is rated “Good to go,” “Go with care” or “Not today.” Tap a place to see the reasons, each with a link to its source." },
   { icon: Mountain, title: "Closures", text: "Park, forest and refuge closures, hunting seasons on public land, burn bans and road closures, from the agencies that post them. Public hunting lands have their own tab." },
@@ -129,7 +136,7 @@ export default function Outsidey() {
     <div className="flex flex-col">
       <AdWelcome />
       {/* HERO */}
-      <section className="relative pt-24 pb-20 md:pt-32 md:pb-28 overflow-hidden">
+      <section className="relative pt-16 pb-20 md:pt-32 md:pb-28 overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_60%_-20%,_hsl(172_66%_50%_/_0.12),_transparent)] -z-10" />
         <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
           <div className="flex flex-col gap-7 max-w-2xl">
@@ -144,13 +151,23 @@ export default function Outsidey() {
             <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed">
               Before you drive an hour to a trailhead, find out whether it's closed, flooded or in the middle of deer season. Every morning Outsidey checks park notices, weather, river gauges and trout stocking reports for you.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 pt-2">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 pt-2">
               <Button asChild size="lg" className="font-display font-semibold group h-13 px-8 text-base">
                 <a href={OUTSIDEY_APP_STORE_URL} target="_blank" rel="noopener noreferrer">
                   Download on the App Store
                   <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                 </a>
               </Button>
+              {/* On a phone the Plus trial sits right under the Download button, so it shows without scrolling. */}
+              <a href="#plus" className="block sm:order-last sm:w-full rounded-lg border border-amber-400/40 bg-amber-400/5 p-4 hover:bg-amber-400/10 transition-colors">
+                <div className="font-display text-lg font-bold">
+                  Outsidey Plus: <span className="text-amber-300">free for 7 days</span>
+                </div>
+                <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
+                  Plus ranks the stocked trout waters near you for today or the weekend. After the trial it's $19.99 a year in the US. See what Plus adds
+                  <ArrowRight className="ml-1 inline h-3.5 w-3.5" />
+                </p>
+              </a>
               <Button asChild variant="outline" size="lg" className="font-display font-semibold h-13 px-8 text-base">
                 <a href={OUTSIDEY_SITE_URL} target="_blank" rel="noopener noreferrer">
                   <Map className="mr-2 h-4 w-4" />
@@ -166,6 +183,48 @@ export default function Outsidey() {
           </div>
           <div className="mx-auto w-full lg:pt-6" style={{ maxWidth: "340px" }}>
             <OutsideyPhone />
+          </div>
+        </div>
+      </section>
+
+      {/* OUTSIDEY PLUS */}
+      <section id="plus" className="py-20 border-t border-amber-400/30 bg-amber-400/5 scroll-mt-16">
+        <div className="container mx-auto px-4 grid lg:grid-cols-[1fr_auto] gap-12 items-center">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-5">
+              Outsidey Plus: <span className="text-amber-300">7 days free</span>
+            </h2>
+            <p className="text-muted-foreground text-xl leading-relaxed">
+              Outsidey Plus is an optional subscription for trout anglers. After the 7-day trial it's $19.99 a year in the US. Everything else in the app stays free.
+            </p>
+            <ul className="mt-8 flex flex-col gap-5">
+              {PLUS.map(({ icon: Icon, title, text }) => (
+                <li key={title} className="flex gap-4">
+                  <Icon className="w-7 h-7 text-amber-300 shrink-0 mt-1" />
+                  <div>
+                    <div className="font-display font-semibold text-xl">{title}</div>
+                    <p className="text-muted-foreground leading-relaxed text-lg">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <h3 className="font-display font-semibold text-xl mt-10 mb-3">How to start the trial</h3>
+            <ol className="list-decimal pl-6 text-lg text-muted-foreground leading-relaxed">
+              <li>Download Outsidey. The app is free.</li>
+              <li>Open the Fish tab and tap “Trout near you.”</li>
+              <li>Start the 7-day trial. You pay nothing if you cancel in your App Store settings at least a day before it ends.</li>
+            </ol>
+            <Button asChild size="lg" className="mt-8 font-display font-semibold group h-13 px-8 text-base">
+              <a href={OUTSIDEY_APP_STORE_URL} target="_blank" rel="noopener noreferrer">
+                Download on the App Store
+                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </a>
+            </Button>
+          </div>
+          <div className="grid grid-cols-2 gap-4 w-full max-w-md mx-auto lg:w-[340px] xl:w-[420px]">
+            {[SHOTS[3], SHOTS[2]].map((s) => (
+              <img key={s.src} src={s.src} alt={s.label} loading="lazy" className="w-full rounded-[1.6rem] border border-border/60 shadow-2xl" />
+            ))}
           </div>
         </div>
       </section>
@@ -193,21 +252,9 @@ export default function Outsidey() {
               ))}
             </div>
             <div className="grid grid-cols-2 gap-4 w-full max-w-md mx-auto lg:w-[340px] xl:w-[420px]">
-              {[SHOTS[2], SHOTS[5]].map((s) => (
+              {[SHOTS[5], SHOTS[4]].map((s) => (
                 <img key={s.src} src={s.src} alt={s.label} loading="lazy" className="w-full rounded-[1.6rem] border border-border/60 shadow-2xl" />
               ))}
-            </div>
-          </div>
-          <div id="plus" className="mt-12 p-8 border border-amber-400/30 bg-amber-400/5 rounded-lg flex flex-col md:flex-row md:items-center gap-6 scroll-mt-24">
-            <div className="flex-1">
-              <h3 className="font-display font-semibold text-2xl mb-2">Outsidey Plus</h3>
-              <p className="text-muted-foreground leading-relaxed text-lg">
-                Outsidey Plus is an optional subscription for trout anglers. It adds “Trout near you,” which ranks the stocked waters near you, or near any address or pin, for today or the weekend. It also adds the stocking map and catfish ponds. Everything else in the app stays free.
-              </p>
-            </div>
-            <div className="shrink-0 md:text-right">
-              <div className="font-display text-3xl font-bold text-amber-300">7 days free</div>
-              <div className="text-muted-foreground mt-1">then $19.99 a year in the US</div>
             </div>
           </div>
         </div>
