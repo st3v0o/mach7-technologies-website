@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get Magpie</title>
+<meta name="description" content="Record any sound with your iPhone, then play it on the keys and patch it like a synth.">
+<meta property="og:title" content="Magpie: Sampler Synth"><meta property="og:description" content="Hum it. Clap it. Play it. Any sound, on the keys."><meta property="og:image" content="https://mach7technologies.com/magpie/icon.png">
+<!-- Ads land here and go straight on to the App Store (Meta won't take an App Store link in a
+     Traffic campaign). ?c=<name> sets the App Store campaign (ct), e.g. ?c=meta_magpie. -->
+<script>
+var c = (new URLSearchParams(location.search).get("c") || "web").replace(/[^a-z0-9_]/gi, "").slice(0, 40) || "web";
+var apple = "https://apps.apple.com/app/id6843768903?pt=128826029&ct=" + c + "&mt=8";
+var android = /android/i.test(navigator.userAgent);
+if (! android) location.replace(apple);
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://apps.apple.com/app/id6843768903?pt=128826029&ct=web&mt=8"></noscript>
+<link rel="icon" href="/magpie/icon.png"><link rel="stylesheet" href="/magpie/style.css"></head>
+<body><div class="doc">
+<div class="dots"><i></i><i></i><i></i><i></i></div>
+<h1>Magpie</h1>
+<p id="msg">Opening the App Store…</p>
+<p><a id="go" href="https://apps.apple.com/app/id6843768903?pt=128826029&ct=web&mt=8">Get Magpie on the App Store</a></p>
+<p>Record any sound with your iPhone or iPad, then play it on the keys and patch it like a synth.</p>
+</div>
+<script>
+document.getElementById("go").href = apple;
+if (android) document.getElementById("msg").textContent = "Magpie is for iPhone and iPad.";
+</script>
+</body></html>
