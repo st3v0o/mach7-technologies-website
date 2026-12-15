@@ -57,6 +57,7 @@ function OutsideyPhone() {
 
 // What the optional subscription adds, for the Plus section near the top of the page.
 const PLUS = [
+  { icon: Fish, title: "Stocking dates and alerts", text: "Shows when each stream and lake was last stocked, and sends a notification when a water you saved is stocked again." },
   { icon: ListOrdered, title: "Trout near you", text: "Ranks the stocked waters near you, or near any address or pin, for today or the weekend, by how recently they were stocked, river flow and water temperature." },
   { icon: Layers, title: "Stocking map", text: "Shows every stocked water on the map, colored by how recently it was stocked, with the number of days since." },
   { icon: Fish, title: "Catfish ponds", text: "Ranks community ponds stocked with catfish, in states that stock them." },
@@ -66,7 +67,8 @@ const FEATURES: { icon: typeof Fish; title: string; text: string; plus?: boolean
   { icon: ShieldCheck, title: "A rating for every place", text: "Each trail, campground, fishing spot and boat ramp is rated “Good to go,” “Go with care” or “Not today.” Tap a place to see the reasons, each with a link to its source." },
   { icon: Mountain, title: "Closures", text: "Park, forest and refuge closures, hunting seasons on public land, burn bans and road closures, from the agencies that post them. Public hunting lands have their own tab." },
   { icon: Waves, title: "Rivers, lakes and tides", text: "River levels and flows, lake levels compared with normal, tides at coastal ramps, and beach and algae advisories. It also flags the days after heavy rain when swimming isn't advised." },
-  { icon: Fish, title: "Trout stocking", text: "The date each stream and lake was last stocked, and its regulations in plain words: catch and release, delayed harvest, special limits." },
+  { icon: Fish, title: "Trout waters", text: "Every stocked stream and lake with today's flow, weather and closures, and its regulations in plain words: catch and release, delayed harvest, special limits." },
+  { icon: Fish, title: "Stocking dates and alerts", text: "With Outsidey Plus, see the date each stream and lake was last stocked, and get a notification when a water you saved is stocked again.", plus: true },
   { icon: CalendarDays, title: "The weekend ahead", text: "Switch to Saturday or Sunday to see that day's forecast, closures and hunting days, and when storms are likely to start. Outsidey also shows sunset, so you know how much daylight you have." },
   { icon: ListOrdered, title: "Trout near you", text: "With Outsidey Plus, see the stocked waters near you, or near any address or pin, ranked for today or the weekend by how recently they were stocked, river flow and water temperature.", plus: true },
 ];
@@ -108,7 +110,7 @@ function AdWelcome() {
           Try Outsidey Plus <span className="text-amber-300">free for 7 days</span>
         </div>
         <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-          Plus ranks the stocked trout waters near you for today or the weekend. Start the trial in the app, under “Trout near you” on the Fish tab. After 7 days it's $19.99 a year in the US.
+          Plus shows when trout waters near you were stocked, alerts you when a saved water is stocked again, and ranks them for today or the weekend. Start the trial in the app, on the Fish tab. After 7 days it's $19.99 a year in the US.
         </p>
         <Button asChild size="lg" className="mt-4 w-full font-display font-semibold group">
           <a href={OUTSIDEY_APP_STORE_URL} target="_blank" rel="noopener noreferrer" onClick={close}>
@@ -164,7 +166,7 @@ export default function Outsidey() {
                   Outsidey Plus: <span className="text-amber-300">free for 7 days</span>
                 </div>
                 <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
-                  Plus ranks the stocked trout waters near you for today or the weekend. After the trial it's $19.99 a year in the US. See what Plus adds
+                  Plus shows when trout waters near you were stocked, alerts you when a saved water is stocked again, and ranks them for today or the weekend. After the trial it's $19.99 a year in the US. See what Plus adds
                   <ArrowRight className="ml-1 inline h-3.5 w-3.5" />
                 </p>
               </a>
@@ -211,7 +213,7 @@ export default function Outsidey() {
             <h3 className="font-display font-semibold text-xl mt-10 mb-3">How to start the trial</h3>
             <ol className="list-decimal pl-6 text-lg text-muted-foreground leading-relaxed">
               <li>Download Outsidey. The app is free.</li>
-              <li>Open the Fish tab and tap “Trout near you.”</li>
+              <li>On the Fish tab, tap the Plus row above the list.</li>
               <li>Start the 7-day trial. You pay nothing if you cancel in your App Store settings at least a day before it ends.</li>
             </ol>
             <Button asChild size="lg" className="mt-8 font-display font-semibold group h-13 px-8 text-base">
@@ -298,7 +300,7 @@ export default function Outsidey() {
               {[
                 ["It reads the sources", "National Weather Service forecasts and alerts, USGS river gauges, Corps of Engineers lakes, National Park Service and Forest Service alerts, state parks, wildlife agencies, wildfires, air quality and county park notices."],
                 ["It rates each place", "Each place gets one of three ratings: “Good to go,” “Go with care” or “Not today.” The reasons are listed under it, each with a link to where it came from."],
-                ["It tells you what changed", "Save a place and you get one notification in the morning when something changes there: a trail closes, a stream is stocked, a river comes up. You can also put saved places on your Home Screen as a widget."],
+                ["It tells you what changed", "Save a place and you get one notification in the morning when something changes there: a trail closes, a river comes up, a campground reopens. With Outsidey Plus you also hear when a saved water is stocked. You can also put saved places on your Home Screen as a widget."],
               ].map(([title, text], i) => (
                 <div key={title} className="flex gap-5">
                   <div className="w-11 h-11 shrink-0 rounded-full bg-primary/15 border border-primary/30 text-primary flex items-center justify-center font-display text-base font-bold">{i + 1}</div>
